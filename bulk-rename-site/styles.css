@@ -1,0 +1,470 @@
+/* ============================================================================
+   Bulk Rename — styled after Fluid Functionalism (MIT © Micka Touillaud)
+   Tokens, surface/shadow ladder and motion tiers ported from
+   github.com/mickadesign/fluid-functionalism
+============================================================================ */
+
+/* ── 1. DESIGN TOKENS ───────────────────────────────────────────────────── */
+
+:root { color-scheme: light dark; }
+
+:root, .light, .dark {
+  /* Surfaces — 8-level ladder */
+  --surface-1: light-dark(#FAFAFA, #171717);
+  --surface-2: light-dark(#FCFCFC, #1E1E1E);
+  --surface-3: light-dark(#FFFFFF, #252525);
+  --surface-4: light-dark(#FFFFFF, #2C2C2C);
+  --surface-5: light-dark(#FFFFFF, #333333);
+
+  --background: var(--surface-1);
+  --foreground: light-dark(#171717, #F5F5F5);
+  --card: var(--surface-3);
+  --muted: light-dark(#F4F4F5, #1E1E1E);
+  --muted-foreground: light-dark(#737373, #A3A3A3);
+
+  --accent: light-dark(#E5E5E5, #525252);
+  --selected: light-dark(#D4D4D4, #525252);
+
+  --border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --input: light-dark(#E5E5E5, #404040);
+
+  --destructive: light-dark(#EF4444, #F87171);
+  --warning: light-dark(#B45309, #FBBF24);
+  --success: light-dark(#047857, #34D399);
+
+  --focus-ring: #6B97FF;
+
+  --overlay: 0 0 0;
+  --hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
+  --active: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
+
+  /* Shadow ladder — light: stacked drops, halving offsets */
+  --shadow-color: rgb(0 0 0 / 0.06);
+  --shadow-light-1: 0 0 0 1px var(--shadow-color);
+  --shadow-light-2: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color);
+  --shadow-light-3: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color);
+  --shadow-light-4: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color);
+  --shadow-light-5: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color), 0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color), 0 12px 12px -6px var(--shadow-color);
+
+  /* Dark: inset highlight + inset ring + stacked drops */
+  --dm-hi-base: rgba(255,255,255,0.01);
+  --dm-hi-mid: rgba(255,255,255,0.02);
+  --dm-hi-high: rgba(255,255,255,0.04);
+  --dm-ring-base: rgba(255,255,255,0.02);
+  --dm-ring-mid: rgba(255,255,255,0.04);
+  --dm-drop: rgba(0,0,0,0.18);
+  --shadow-dark-1: inset 0 0 0 1px var(--dm-ring-base);
+  --shadow-dark-2: inset 0 1px 0 0 var(--dm-hi-base), inset 0 0 0 1px var(--dm-ring-base), 0 1px 1px -0.5px var(--dm-drop);
+  --shadow-dark-3: inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-base), 0 0 0 1px rgba(0,0,0,0.12), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop);
+  --shadow-dark-4: inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-mid), 0 0 0 1px rgba(0,0,0,0.14), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop);
+  --shadow-dark-5: inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-mid), 0 0 0 1px rgba(0,0,0,0.16), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop);
+
+  --shadow-1: var(--shadow-light-1);
+  --shadow-2: var(--shadow-light-2);
+  --shadow-3: var(--shadow-light-3);
+  --shadow-4: var(--shadow-light-4);
+  --shadow-5: var(--shadow-light-5);
+
+  /* Type-scale roles */
+  --fs-display: 22px;
+  --fs-title: 16px;
+  --fs-subtitle: 14px;
+  --fs-body: 13px;
+  --fs-caption: 12px;
+
+  /* ── Motion tiers ──
+     Springs replaced by their CSS-easing equivalents: fast and moderate are
+     critically damped (bounce 0), slow carries bounce 0.12. Enters use the
+     tier; exits use a plain tween one tier quicker, so a dismissal reads as
+     crisp rather than replaying the entrance backwards. */
+  --spring-fast: 0.08s cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-moderate: 0.16s cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-slow: 0.24s linear(
+      0, 0.107 2.2%, 0.42 6.7%, 0.782 12.4%, 0.936 15.6%, 1.028 19%,
+      1.06 21.4%, 1.062 24.2%, 1.04 27.3%, 1.001 32.6%, 0.991 36.4%,
+      1.001 45.6%, 1);
+  --exit-fast: 0.06s ease-out;
+  --exit-moderate: 0.12s ease-out;
+  --exit-slow: 0.16s ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --overlay: 255 255 255;
+    --shadow-1: var(--shadow-dark-1);
+    --shadow-2: var(--shadow-dark-2);
+    --shadow-3: var(--shadow-dark-3);
+    --shadow-4: var(--shadow-dark-4);
+    --shadow-5: var(--shadow-dark-5);
+  }
+}
+
+.light {
+  color-scheme: light; --overlay: 0 0 0;
+  --shadow-1: var(--shadow-light-1); --shadow-2: var(--shadow-light-2);
+  --shadow-3: var(--shadow-light-3); --shadow-4: var(--shadow-light-4);
+  --shadow-5: var(--shadow-light-5);
+}
+.dark {
+  color-scheme: dark; --overlay: 255 255 255;
+  --shadow-1: var(--shadow-dark-1); --shadow-2: var(--shadow-dark-2);
+  --shadow-3: var(--shadow-dark-3); --shadow-4: var(--shadow-dark-4);
+  --shadow-5: var(--shadow-dark-5);
+}
+
+@media (min-width: 640px) { :root { --fs-display: 28px; } }
+
+/* ── 2. BASE ────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scrollbar-gutter: stable; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  overscroll-behavior-y: none;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 560; letter-spacing: -0.012em; }
+p { text-wrap: pretty; margin: 0; }
+
+code:not(pre code) {
+  background: light-dark(#EBEBED, #2C2C2C);
+  border-radius: 4px; padding: 1px 4px;
+  font-size: var(--fs-caption);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+[hidden] { display: none !important; }
+
+/* Native scrollbars, matched to the overlay ramp */
+@media (pointer: fine) {
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--overlay) / 0.08) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--overlay) / 0.08);
+    border: 3px solid transparent; background-clip: content-box; border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:vertical { border-left-width: 1px; border-right-width: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--overlay) / 0.12); }
+  ::-webkit-scrollbar-thumb:active { background-color: rgb(var(--overlay) / 0.16); }
+}
+
+/* ── 3. LAYOUT ──────────────────────────────────────────────────────────── */
+
+.page { max-width: 940px; margin: 0 auto; padding: 40px 24px 96px; }
+
+.masthead {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 24px; margin-bottom: 28px;
+}
+.masthead h1 { font-size: var(--fs-display); font-weight: 580; }
+.masthead p {
+  color: var(--muted-foreground); font-size: var(--fs-subtitle);
+  margin-top: 6px; max-width: 56ch;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-3);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px;
+}
+.card-head h2 { font-size: var(--fs-title); font-weight: 560; }
+.card-head .hint { color: var(--muted-foreground); font-size: var(--fs-caption); }
+
+/* ── 4. DROP ZONE ───────────────────────────────────────────────────────── */
+
+.dropzone {
+  position: relative;
+  display: block; width: 100%;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+  padding: 44px 24px;
+  text-align: center;
+  cursor: pointer;
+  font: inherit; color: inherit;
+  border: 0;
+  transition: box-shadow var(--spring-moderate), background-color var(--spring-fast);
+}
+.dropzone::after {
+  content: ""; position: absolute; inset: 0; border-radius: 12px;
+  border: 1px dashed var(--border);
+  transition: border-color var(--spring-fast);
+  pointer-events: none;
+}
+.dropzone:hover { background: color-mix(in oklab, var(--card), var(--hover)); }
+.dropzone:hover::after { border-color: color-mix(in oklab, var(--foreground) 24%, transparent); }
+.dropzone.is-over {
+  box-shadow: var(--shadow-4);
+  background: color-mix(in oklab, var(--card), var(--hover));
+}
+.dropzone.is-over::after { border-color: var(--focus-ring); }
+.dropzone .icon {
+  width: 30px; height: 30px; margin: 0 auto 12px;
+  color: var(--muted-foreground);
+  transition: transform var(--spring-moderate), color var(--spring-fast);
+}
+.dropzone.is-over .icon { transform: translateY(-3px); color: var(--focus-ring); }
+.dropzone strong { display: block; font-size: var(--fs-subtitle); font-weight: 550; }
+.dropzone span { color: var(--muted-foreground); font-size: var(--fs-caption); }
+
+/* ── 5. FORM CONTROLS ───────────────────────────────────────────────────── */
+
+.field-grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+.field { grid-column: span 12; }
+@media (min-width: 680px) {
+  .field.span-5 { grid-column: span 5; }
+  .field.span-3 { grid-column: span 3; }
+  .field.span-4 { grid-column: span 4; }
+}
+
+label.lbl {
+  display: block; font-size: var(--fs-caption); font-weight: 520;
+  color: var(--muted-foreground); margin-bottom: 6px;
+}
+
+.input {
+  width: 100%; height: 34px; padding: 0 11px;
+  background: var(--surface-2);
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  font: inherit; font-size: var(--fs-body);
+  transition: border-color var(--spring-fast), background-color var(--spring-fast), box-shadow var(--spring-fast);
+}
+.input:hover { background: color-mix(in oklab, var(--surface-2), var(--hover)); }
+.input:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus-ring) 22%, transparent);
+}
+.input.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; }
+
+/* Segmented control — sliding indicator on spring.moderate */
+.segmented {
+  position: relative; display: flex; gap: 2px; padding: 2px;
+  background: var(--muted); border-radius: 9px; height: 34px;
+}
+.segmented .indicator {
+  position: absolute; top: 2px; left: 0; height: calc(100% - 4px);
+  background: var(--card); border-radius: 7px;
+  box-shadow: var(--shadow-2);
+  transition: transform var(--spring-moderate), width var(--spring-moderate);
+  will-change: transform;
+}
+.segmented button {
+  position: relative; z-index: 1; flex: 1;
+  background: none; border: 0; cursor: pointer;
+  color: var(--muted-foreground);
+  font: inherit; font-size: var(--fs-caption); font-weight: 500;
+  border-radius: 7px;
+  transition: color var(--spring-fast);
+}
+.segmented button[aria-selected="true"] { color: var(--foreground); font-weight: 580; }
+.segmented button:hover { color: var(--foreground); }
+
+/* Switch — thumb travels on spring.moderate */
+.switch-row { display: flex; align-items: center; gap: 11px; padding: 9px 0; cursor: pointer; }
+.switch-row + .switch-row { border-top: 1px solid var(--border); }
+.switch {
+  position: relative; flex: none;
+  width: 32px; height: 19px; border-radius: 9999px;
+  background: var(--input);
+  transition: background-color var(--spring-moderate);
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform var(--spring-moderate);
+}
+.switch-row input { position: absolute; opacity: 0; pointer-events: none; }
+.switch-row input:checked + .switch { background: var(--focus-ring); }
+.switch-row input:checked + .switch::after { transform: translateX(13px); }
+.switch-row input:focus-visible + .switch { outline: 1px solid var(--focus-ring); outline-offset: 2px; }
+.switch-label { font-size: var(--fs-body); }
+.switch-label em {
+  display: block; font-style: normal;
+  color: var(--muted-foreground); font-size: var(--fs-caption);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 34px; padding: 0 15px;
+  border: 0; border-radius: 8px;
+  font: inherit; font-size: var(--fs-body); font-weight: 550;
+  cursor: pointer;
+  background: var(--foreground); color: var(--background);
+  transition: transform var(--spring-fast), opacity var(--spring-fast);
+}
+.btn:hover { opacity: 0.88; }
+.btn:active { transform: scale(0.982); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn.ghost {
+  background: transparent; color: var(--muted-foreground);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.btn.ghost:hover { background: var(--hover); color: var(--foreground); opacity: 1; }
+.btn svg { width: 15px; height: 15px; }
+
+/* ── 6. TABLE + FLUID HOVER ─────────────────────────────────────────────── */
+
+.table-frame {
+  position: relative;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+/* The scroll box is the positioned ancestor, so a row's offsetTop is measured
+   against it and the highlight can be a plain child here rather than an
+   invalid <div> inside <tbody>. */
+.table-scroll { position: relative; max-height: 366px; overflow: auto; }
+
+/* the single travelling highlight */
+.fluid-highlight {
+  position: absolute; top: 0; left: 0;
+  background: var(--hover);
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  transition:
+    transform var(--spring-fast),
+    width var(--spring-fast),
+    height var(--spring-fast),
+    opacity var(--spring-fast);
+  will-change: transform;
+}
+.fluid-highlight[data-visible="true"] { opacity: 1; }
+.fluid-highlight[data-snap="true"] { transition: opacity var(--spring-fast); }
+
+table { border-collapse: collapse; width: 100%; position: relative; z-index: 1; }
+thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--card);
+  text-align: left; padding: 9px 12px;
+  font-size: 11px; font-weight: 560; letter-spacing: 0.03em;
+  text-transform: uppercase; color: var(--muted-foreground);
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+tbody tr { position: relative; }
+tbody td {
+  padding: 7px 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+td.idx { color: var(--muted-foreground); text-align: right; width: 44px; }
+td.old { color: var(--muted-foreground); }
+td.new { color: var(--foreground); font-weight: 550; }
+td.new mark { background: none; color: var(--success); font-weight: 620; }
+tbody tr[data-flagged="true"] td.old { color: var(--warning); }
+
+/* ── 7. FEEDBACK ────────────────────────────────────────────────────────── */
+
+.stat-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 9px; border-radius: 6px;
+  font-size: var(--fs-caption); font-weight: 520;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.badge.warn {
+  background: color-mix(in oklab, var(--warning) 13%, transparent);
+  color: var(--warning);
+}
+.badge .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+.callout {
+  display: flex; gap: 10px;
+  margin-top: 14px; padding: 11px 13px;
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--warning) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warning) 22%, transparent);
+  font-size: var(--fs-caption);
+}
+.callout svg { flex: none; width: 15px; height: 15px; color: var(--warning); margin-top: 1px; }
+.callout b { color: var(--warning); font-weight: 620; }
+
+.progress {
+  height: 4px; border-radius: 2px; overflow: hidden;
+  background: var(--muted);
+  margin-top: 14px;
+  opacity: 0;
+  transition: opacity var(--exit-moderate);
+}
+.progress[data-on="true"] { opacity: 1; transition: opacity var(--spring-moderate); }
+.progress i {
+  display: block; height: 100%; width: 100%;
+  transform: scaleX(0); transform-origin: left;
+  background: var(--focus-ring);
+  transition: transform var(--spring-moderate);
+}
+
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.status { font-size: var(--fs-caption); color: var(--muted-foreground); }
+.status[data-tone="ok"] { color: var(--success); }
+.status[data-tone="bad"] { color: var(--destructive); }
+
+/* Panel reveal — spring.slow in, exit one tier quicker */
+.reveal {
+  opacity: 0; transform: translateY(6px);
+  transition: opacity var(--exit-slow), transform var(--exit-slow);
+}
+.reveal[data-shown="true"] {
+  opacity: 1; transform: none;
+  transition: opacity var(--spring-slow), transform var(--spring-slow);
+}
+
+.footnote { margin-top: 28px; text-align: center; font-size: var(--fs-caption); color: var(--muted-foreground); }
+.footnote a { color: inherit; }
+
+/* Theme toggle */
+.theme-toggle { display: inline-flex; padding: 2px; gap: 2px; background: var(--muted); border-radius: 8px; }
+.theme-toggle button {
+  display: grid; place-items: center;
+  width: 28px; height: 26px;
+  border: 0; border-radius: 6px; background: none; cursor: pointer;
+  color: var(--muted-foreground);
+  transition: background-color var(--spring-fast), color var(--spring-fast);
+}
+.theme-toggle button[aria-pressed="true"] {
+  background: var(--card); color: var(--foreground); box-shadow: var(--shadow-2);
+}
+.theme-toggle svg { width: 14px; height: 14px; }
+
+/* ── 8. REDUCED MOTION ──────────────────────────────────────────────────────
+   Fewer and gentler, not none: keep opacity and colour fades, drop the
+   movement — transforms, position and layout shifts. */
+@media (prefers-reduced-motion: reduce) {
+  .fluid-highlight { transition: opacity var(--spring-fast); }
+  .segmented .indicator { transition: none; }
+  .switch::after { transition: none; }
+  .reveal, .reveal[data-shown="true"] { transform: none; transition: opacity var(--spring-moderate); }
+  .btn:active { transform: none; }
+  .dropzone.is-over .icon { transform: none; }
+  .progress i { transition: none; }
+}
