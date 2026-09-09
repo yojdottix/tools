@@ -1,0 +1,13 @@
+{
+  "$comment": "The hub reads this file. To add a tool: create its folder, add an entry here. Nothing else to edit.",
+  "tools": [
+    {
+      "name": "Bulk Rename",
+      "path": "bulk-rename/",
+      "glyph": "→",
+      "description": "Rename a numbered sequence of files and download them as a zip. Natural sort, live preview, junk stripping.",
+      "tags": ["files", "zip", "offline"],
+      "status": "live"
+    }
+  ]
+}

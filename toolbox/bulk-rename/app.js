@@ -1,4 +1,5 @@
-import { createFluidHover } from './fluid-hover.js';
+import { createFluidHover } from '../assets/fluid-hover.js';
+import { initTheme } from '../assets/theme.js';
 
 const $ = id => document.getElementById(id);
 
@@ -21,23 +22,7 @@ const mb = b => (b / 1048576).toFixed(1) + ' MB';
 
 /* ── theme ──────────────────────────────────────────────────────────────── */
 
-const stored = (() => { try { return localStorage.getItem('theme'); } catch { return null; } })();
-setTheme(stored === 'light' || stored === 'dark' ? stored : 'system');
-
-function setTheme(mode) {
-  document.documentElement.classList.remove('light', 'dark');
-  if (mode !== 'system') document.documentElement.classList.add(mode);
-  try {
-    if (mode === 'system') localStorage.removeItem('theme');
-    else localStorage.setItem('theme', mode);
-  } catch {}
-  document.querySelectorAll('.theme-toggle button').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.theme === mode));
-  });
-}
-document.querySelectorAll('.theme-toggle button').forEach(b => {
-  b.addEventListener('click', () => setTheme(b.dataset.theme));
-});
+initTheme();
 
 /* ── segmented control ──────────────────────────────────────────────────── */
 

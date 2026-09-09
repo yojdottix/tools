@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bulk Rename</title>
+<title>Bulk Rename · Toolbox</title>
 <meta name="description" content="Rename a numbered sequence of files and download them as a zip. Runs entirely in your browser.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../assets/styles.css">
 <script>
-  // Pin the theme before first paint so a stored choice never flashes.
   try {
     var t = localStorage.getItem('theme');
     if (t === 'light' || t === 'dark') document.documentElement.classList.add(t);
@@ -21,6 +20,11 @@
 </head>
 <body>
 <main class="page">
+
+  <a class="crumb" href="../">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Toolbox
+  </a>
 
   <header class="masthead">
     <div>
@@ -142,7 +146,7 @@
   </p>
 </main>
 
-<script src="vendor/jszip.min.js"></script>
+<script src="../vendor/jszip.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

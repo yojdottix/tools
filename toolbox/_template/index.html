@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Starter for a new tool.
+
+  1. Copy this folder and rename it (the folder name becomes the URL).
+  2. Change the <title>, the <h1> and the description.
+  3. Write your tool inside <main>. The shared stylesheet already gives you
+     .card, .btn, .input, .segmented, .switch-row, .badge, .callout,
+     .dropzone, .table-frame and the fluid hover highlight.
+  4. Add an entry to /tools.json so it shows on the hub.
+
+  The leading underscore keeps this folder sorted to the top and out of the
+  way. It is never listed on the hub, because the hub only renders what
+  tools.json names.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tool · Toolbox</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.classList.add(t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<main class="page">
+
+  <a class="crumb" href="../">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Toolbox
+  </a>
+
+  <header class="masthead">
+    <div>
+      <h1>New Tool</h1>
+      <p>One sentence saying what this does and what it does not send anywhere.</p>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" title="Light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-theme="system" aria-pressed="true" title="System">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </button>
+      <button type="button" data-theme="dark" aria-pressed="false" title="Dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Section</h2>
+      <span class="hint">Optional hint</span>
+    </div>
+
+    <div class="field-grid">
+      <div class="field span-5">
+        <label class="lbl" for="demo">A field</label>
+        <input class="input" type="text" id="demo" placeholder="Type something">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="go">Primary action</button>
+      <button class="btn ghost">Secondary</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="footnote">
+    UI after <a href="https://github.com/mickadesign/fluid-functionalism" rel="noopener">Fluid Functionalism</a>.
+  </p>
+</main>
+
+<script type="module">
+  import { initTheme } from '../assets/theme.js';
+  initTheme();
+
+  // Your tool goes here.
+  document.getElementById('go').addEventListener('click', () => {
+    document.getElementById('status').textContent = 'Wired up.';
+  });
+</script>
+</body>
+</html>

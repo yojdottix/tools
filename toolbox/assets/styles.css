@@ -456,7 +456,84 @@ tbody tr[data-flagged="true"] td.old { color: var(--warning); }
 }
 .theme-toggle svg { width: 14px; height: 14px; }
 
-/* ── 8. REDUCED MOTION ──────────────────────────────────────────────────────
+/* ── 8. HUB ─────────────────────────────────────────────────────────────────
+   The landing page: a card grid of tools, hovered on the xy axis. */
+
+.tool-grid {
+  position: relative;
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  padding: 4px;
+  margin: 0 -4px;
+}
+
+.tool-card {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 16px;
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: var(--shadow-3);
+  text-decoration: none; color: inherit;
+  transition: box-shadow var(--spring-moderate), transform var(--spring-fast);
+}
+.tool-card:hover { box-shadow: var(--shadow-4); }
+.tool-card:active { transform: scale(0.994); }
+.tool-card .row { display: flex; align-items: center; gap: 9px; }
+.tool-card .glyph {
+  display: grid; place-items: center; flex: none;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--muted); color: var(--muted-foreground);
+  font-size: 14px;
+  transition: background-color var(--spring-fast), color var(--spring-fast);
+}
+.tool-card:hover .glyph { background: var(--focus-ring); color: #fff; }
+.tool-card h3 { font-size: var(--fs-subtitle); font-weight: 570; }
+.tool-card p { color: var(--muted-foreground); font-size: var(--fs-caption); }
+.tool-card .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.tool-card .tag {
+  font-size: 11px; padding: 1px 7px; border-radius: 5px;
+  background: var(--muted); color: var(--muted-foreground);
+}
+.tool-card .arrow {
+  margin-left: auto; width: 15px; height: 15px; flex: none;
+  color: var(--muted-foreground);
+  transition: transform var(--spring-moderate), color var(--spring-fast);
+}
+.tool-card:hover .arrow { transform: translateX(2px); color: var(--foreground); }
+
+.tool-card.soon { opacity: 0.62; pointer-events: none; }
+.tool-card.soon .tag.wip {
+  background: color-mix(in oklab, var(--warning) 14%, transparent);
+  color: var(--warning);
+}
+
+.section-label {
+  font-size: 11px; font-weight: 580; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--muted-foreground);
+  margin: 26px 0 10px;
+}
+.section-label:first-of-type { margin-top: 0; }
+
+/* Back link on a tool page */
+.crumb {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-bottom: 14px; padding: 4px 9px 4px 6px;
+  margin-left: -6px;
+  border-radius: 7px;
+  color: var(--muted-foreground); text-decoration: none;
+  font-size: var(--fs-caption); font-weight: 520;
+  transition: background-color var(--spring-fast), color var(--spring-fast);
+}
+.crumb:hover { background: var(--hover); color: var(--foreground); }
+.crumb svg { width: 13px; height: 13px; }
+
+.empty {
+  padding: 40px 20px; text-align: center;
+  color: var(--muted-foreground); font-size: var(--fs-caption);
+}
+
+/* ── 9. REDUCED MOTION ──────────────────────────────────────────────────────
    Fewer and gentler, not none: keep opacity and colour fades, drop the
    movement — transforms, position and layout shifts. */
 @media (prefers-reduced-motion: reduce) {
@@ -467,4 +544,6 @@ tbody tr[data-flagged="true"] td.old { color: var(--warning); }
   .btn:active { transform: none; }
   .dropzone.is-over .icon { transform: none; }
   .progress i { transition: none; }
+  .tool-card:active { transform: none; }
+  .tool-card:hover .arrow { transform: none; }
 }
