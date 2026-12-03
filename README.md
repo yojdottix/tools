@@ -24,6 +24,8 @@ bulk-rename/
   app.js
 ```
 
+Brand colors and the button rules are in [BRAND.md](BRAND.md).
+
 Everything visual lives in `assets/styles.css`. Change a token there and every
 tool follows.
 

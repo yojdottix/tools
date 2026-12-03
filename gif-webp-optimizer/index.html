@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tix GIF &amp; Webp Optimizer · Toolbox</title>
+<meta name="description" content="Turn WebM, Lottie, GIF and WebP into small animated WebP or GIF. Runs entirely in your browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="tool.css?v=2">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.classList.add(t);
+  } catch (e) {}
+</script>
+</head>
+<body class="bench">
+<div class="app page">
+  <a class="crumb" href="../">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Toolbox
+  </a>
+  <header class="masthead top">
+    <div>
+      <h1>Tix GIF &amp; Webp Optimizer</h1>
+      <p>Turn WebM, Lottie, GIF and WebP into small animated WebP or GIF for your app. Nothing is uploaded: files never leave your browser.</p>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="false" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" data-theme="system" aria-pressed="true" title="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      <button type="button" data-theme="dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </header>
+  <div class="views">
+    <span class="kbd" id="kbdHint"><b>Ctrl</b> + <b>Enter</b> converts · <b>Space</b> plays</span>
+    <div class="seg fh-host" id="viewSeg" aria-label="View">
+      <button type="button" data-v="work" aria-pressed="true">Workspace</button>
+      <button type="button" data-v="compare" aria-pressed="false">Compare<span class="mono" id="cmpTabCount"></span></button>
+    </div>
+  </div>
+
+
+  <main class="work" id="view-work">
+    <section class="col-src" aria-labelledby="h-src">
+      <div class="panel">
+        <div class="ph"><span class="step" id="step1">1</span><h2 id="h-src">Source</h2><span class="tag" id="srcKindTxt" hidden></span>
+          <button class="btn ghost" id="cvOpen" type="button" style="margin-left:auto" hidden>Replace</button>
+          <input type="file" id="cvIn" accept="video/webm,video/*,.webm,image/webp,image/gif,.webp,.gif,.json,.lottie,application/json" hidden>
+        </div>
+        <div class="dz" id="cvDrop">
+          <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+          <div class="dz-copy"><strong>Upload your file</strong><p>Drop it anywhere on this page, or choose one.</p></div>
+          <div class="inline" style="justify-content:center"><button class="btn primary" id="cvPick" type="button">Choose file</button><button class="btn ghost" id="sampleBtn" type="button">Use sample</button></div>
+          <dl class="dz-fmts">
+            <dt>Convert</dt><dd><span class="tag">WebM</span><span class="tag">Lottie</span><span class="tag">.lottie</span></dd>
+            <dt>Compress</dt><dd><span class="tag">WebP</span><span class="tag">GIF</span></dd>
+            <dt>Output</dt><dd><span class="tag">WebP</span><span class="tag">GIF</span></dd>
+          </dl>
+        </div>
+        <div id="srcLoaded" hidden>
+          <div class="srcview" id="srcView">
+            <video id="srcVideo" controls muted loop playsinline hidden></video>
+            <img id="srcImg" alt="Source animation" hidden>
+            <div id="srcLottie" hidden></div>
+          </div>
+          <div class="file">
+            <div class="row"><span class="name" id="srcName">-</span><span class="tag" id="srcTag">-</span></div>
+            <dl class="kv" id="srcKv"></dl>
+          </div>
+        </div>
+        <p class="hint" id="srcStatus" style="padding:0 14px 14px" hidden></p>
+      </div>
+    </section>
+
+    <section class="col-set" aria-labelledby="h-set">
+      <div class="panel">
+        <div class="ph"><span class="step" id="step2">2</span><h2 id="h-set">Settings</h2><span class="aside" id="presetTxt">Balanced</span></div>
+
+        <div class="sec">
+          <div class="row"><span class="lab">Output format</span></div>
+          <div class="seg full fh-host" id="fmtSeg" aria-label="Output format">
+            <button type="button" data-v="gif" aria-pressed="false">GIF</button>
+            <button type="button" data-v="webp" aria-pressed="true">WebP</button>
+          </div>
+          <p class="hint" id="fmtHint"></p>
+        </div>
+
+        <div class="sec">
+          <div class="presets fh-host" id="presets">
+            <button type="button" data-q="60" data-w="96" data-f="12" data-t="1" data-mode="mixed" data-colors="64"><b>Tiny icon</b><small>96px · 64 colors</small></button>
+            <button type="button" data-q="50" data-s="50" data-f="10" data-t="4" data-mode="lossy" data-colors="0"><b>Small file</b><small>50% · q50 · 10fps</small></button>
+            <button type="button" data-q="75" data-s="100" data-f="15" data-t="2" data-mode="lossy" data-colors="0" aria-pressed="true"><b>Balanced</b><small>100% · q75 · 15fps</small></button>
+            <button type="button" data-q="90" data-s="100" data-f="24" data-t="1" data-mode="lossy" data-colors="0"><b>Sharp</b><small>100% · q90 · 24fps</small></button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="row"><label class="lab" for="wPx">Size</label><span class="val" id="sOut">100%</span></div>
+          <input type="range" id="sRange" min="1" max="100" value="100" step="1" aria-label="Size percent">
+          <div class="inline">
+            <input type="number" id="wPx" class="num" min="1" max="4096" aria-label="Output width in px"><span class="val" id="hPx">px</span>
+          </div>
+          <div class="seg fh-host" id="wChips" aria-label="Width presets">
+            <button type="button" class="mono" data-v="48" aria-pressed="false">48</button>
+            <button type="button" class="mono" data-v="96" aria-pressed="false">96</button>
+            <button type="button" class="mono" data-v="160" aria-pressed="false">160</button>
+            <button type="button" class="mono" data-v="320" aria-pressed="false">320</button>
+            <button type="button" class="mono" data-v="480" aria-pressed="false">480</button>
+          </div>
+          <p class="hint">Width in px, up to 4096. Lottie stays sharp at any size. Other sources get blurry when upscaled.</p>
+        </div>
+
+        <div class="sec">
+          <div class="row"><label class="lab" for="fRange">Frame rate</label><span class="val" id="fOut">15 fps</span></div>
+          <input type="range" id="fRange" min="2" max="60" value="15" step="1">
+          <label class="swr" id="keepTimingRow" hidden><span id="keepTimingTxt">Keep original timing</span><input type="checkbox" class="sw" role="switch" id="keepTiming" checked></label>
+        </div>
+
+        <div class="sec">
+          <div class="row"><span class="lab">Encoding</span></div>
+          <div class="seg full fh-host" id="modeSeg">
+            <button type="button" data-v="lossy" aria-pressed="true">Lossy</button>
+            <button type="button" data-v="lossless" aria-pressed="false">Lossless</button>
+            <button type="button" data-v="mixed" aria-pressed="false">Smallest</button>
+          </div>
+          <p class="hint" id="modeHint"></p>
+          <div class="row" style="margin-top:4px"><label class="lab" for="qRange">Quality</label><span class="val" id="qOut">75%</span></div>
+          <input type="range" id="qRange" min="1" max="100" value="75" step="1">
+          <div class="row" style="margin-top:4px"><label class="lab" for="colorsSel">Colors</label>
+            <select id="colorsSel" class="num">
+              <option value="0">Keep all</option><option value="256">256</option><option value="128">128</option><option value="64">64</option><option value="32">32</option><option value="16">16</option><option value="8">8</option>
+            </select>
+          </div>
+          <p class="hint" id="colorsHint"></p>
+        </div>
+
+        <div class="sec">
+          <label class="swr"><span>Merge repeated frames</span><input type="checkbox" class="sw" role="switch" id="optMerge" checked></label>
+          <label class="swr"><span>Encode only changed areas</span><input type="checkbox" class="sw" role="switch" id="optDelta" checked></label>
+          <div id="tField" style="display:grid;gap:6px">
+            <div class="row"><label class="lab" for="tRange">Change threshold</label><span class="val" id="tOut">2%</span></div>
+            <input type="range" id="tRange" min="0" max="10" value="2" step="0.5">
+            <p class="hint">Ignores tiny pixel changes such as video noise. Higher is smaller but can leave faint trails.</p>
+          </div>
+          <label class="swr"><span>Loop forever</span><input type="checkbox" class="sw" role="switch" id="cvLoop" checked></label>
+        </div>
+
+        <div class="sec">
+          <label class="swr"><span>Keep the file under a size</span><input type="checkbox" class="sw" role="switch" id="optTarget"></label>
+          <div class="inline"><input type="number" id="targetKB" class="num" min="1" step="10" value="500" aria-label="Target size in KB" disabled><span class="val">KB</span></div>
+          <p class="hint">Lowers quality step by step until the file fits. Up to 7 passes.</p>
+        </div>
+
+        <div class="runbar">
+          <div class="est" id="estimate">Add a source to see the output size.</div>
+          <div class="runrow">
+            <button class="btn primary runbtn" id="runBtn" type="button" disabled><i class="fill" id="progBar"></i><span id="runLbl">Convert</span></button>
+            <button class="btn" id="cancelBtn" type="button" hidden>Cancel</button>
+          </div>
+          <div class="status" id="cvStatus" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-res" aria-labelledby="h-res">
+      <div class="panel">
+        <div class="ph"><span class="step" id="step3">3</span><h2 id="h-res">Results</h2><span class="aside" id="selTxt"></span></div>
+        <div class="pvbar">
+          <div class="seg fh-host" id="pvSeg" aria-label="Preview size">
+            <button type="button" data-v="fit" aria-pressed="true">Fit</button>
+            <button type="button" class="mono" data-v="1" aria-pressed="false">1x</button>
+            <button type="button" class="mono" data-v="2" aria-pressed="false">2x</button>
+            <button type="button" class="mono" data-v="px:24" aria-pressed="false">24</button>
+            <button type="button" class="mono" data-v="px:32" aria-pressed="false">32</button>
+            <button type="button" class="mono" data-v="px:48" aria-pressed="false">48</button>
+            <button type="button" class="mono" data-v="px:96" aria-pressed="false">96</button>
+          </div>
+          <div class="inline"><input type="number" id="pvPx" class="num" min="4" max="4000" placeholder="width" aria-label="Preview width in px"><span class="val">px</span></div>
+        </div>
+        <div class="stage" id="stage" data-bg="checker">
+          <canvas id="pc" width="1" height="1" class="fit" hidden></canvas>
+          <img id="nativeImg" alt="Selected result" class="fit" hidden>
+          <div class="msg" id="stageMsg"><span>Upload a file in step 1 to start.</span></div>
+          <div class="chip" id="chip" hidden></div>
+        </div>
+        <div class="transport">
+          <div class="tbtns">
+            <button class="btn ghost icon" id="bPrev" type="button" aria-label="Previous frame" title="Previous frame (Left)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="btn icon" id="bPlay" type="button" aria-label="Play" title="Play or pause (Space)" disabled></button>
+            <button class="btn ghost icon" id="bNext" type="button" aria-label="Next frame" title="Next frame (Right)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="scrub">
+            <canvas id="strip" tabindex="0" role="slider" aria-label="Frame. Bar width is frame duration." aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></canvas>
+            <div class="readout"><span id="frameLbl">-</span><span id="timeLbl"></span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="grp"><span class="lbl">Speed</span>
+            <div class="seg fh-host" id="speedSeg">
+              <button type="button" class="mono" data-v="0.25" aria-pressed="false">0.25x</button>
+              <button type="button" class="mono" data-v="0.5" aria-pressed="false">0.5x</button>
+              <button type="button" class="mono" data-v="1" aria-pressed="true">1x</button>
+              <button type="button" class="mono" data-v="2" aria-pressed="false">2x</button>
+            </div>
+          </div>
+          <div class="grp"><span class="lbl">Background</span>
+            <div class="seg fh-host" id="bgSeg">
+              <button type="button" data-v="checker" aria-pressed="true">Checker</button>
+              <button type="button" data-v="white" aria-pressed="false">White</button>
+              <button type="button" data-v="black" aria-pressed="false">Black</button>
+            </div>
+            <input type="color" id="bgColor" value="#ffd9c7" aria-label="Custom background color" title="Custom background color">
+          </div>
+          <label class="swr" style="gap:8px"><span class="lbl">Loop</span><input type="checkbox" class="sw" role="switch" id="loopChk" checked></label>
+        </div>
+        <p class="hint note" id="nativeNote" hidden>This browser has no frame decoder, so the animation plays natively and stepping is off. Use Chrome or Edge for frame controls.</p>
+
+        <div class="stats" id="stats" hidden>
+          <div class="big"><span class="size" id="vSize">-</span><span class="cmp" id="vCmp"></span></div>
+          <div class="acts">
+            <button class="btn ghost" id="cmpBtn" type="button" title="Add this version to the Compare view">Compare</button>
+            <button class="btn ghost" id="useBtn" type="button" title="Load this version's settings into step 2">Use settings</button>
+            <button class="btn ghost" id="rmBtn" type="button">Remove</button>
+            <button class="btn primary" id="saveBtn" type="button">Save .webp</button>
+          </div>
+          <dl class="kv" id="vKv"></dl>
+          <p class="hint" id="saveHint" hidden style="grid-column:1/-1">Saving is not available in this view. Open the page in claude.ai to save files.</p>
+        </div>
+
+        <div class="vhead"><h3>Versions</h3><span class="val" id="vCount"></span><button class="btn ghost" id="clearBtn" type="button" hidden>Clear</button></div>
+        <div class="vlist fh-host" id="vlist" role="listbox" aria-label="Versions"></div>
+        <p class="vempty" id="vEmpty">No versions yet. Each conversion is kept here so you can compare sizes and save the best one.</p>
+      </div>
+    </section>
+  </main>
+
+  <section id="view-compare" class="cmpv" hidden aria-labelledby="h-cmp">
+    <div class="panel">
+      <div class="ph"><h2 id="h-cmp">Compare exports</h2><span class="aside" id="cmpCount" style="margin-left:0"></span>
+        <button class="btn" id="cmpAdd" type="button" style="margin-left:auto">Add files</button>
+        <input type="file" id="cmpIn" accept="image/webp,image/gif,image/png,image/apng,.webp,.gif,.png" multiple hidden>
+      </div>
+      <div class="cbar">
+        <div class="grp"><span class="lbl">Show at</span>
+          <div class="seg fh-host" id="cSizeSeg">
+            <button type="button" class="mono" data-v="24" aria-pressed="false">24</button>
+            <button type="button" class="mono" data-v="32" aria-pressed="false">32</button>
+            <button type="button" class="mono" data-v="48" aria-pressed="true">48</button>
+            <button type="button" class="mono" data-v="64" aria-pressed="false">64</button>
+            <button type="button" class="mono" data-v="96" aria-pressed="false">96</button>
+            <button type="button" class="mono" data-v="128" aria-pressed="false">128</button>
+          </div>
+          <input type="number" id="cPx" class="num" min="4" max="1000" value="48" aria-label="Display width in px"><span class="val">px</span>
+        </div>
+        <div class="grp"><span class="lbl">Zoom</span>
+          <div class="seg fh-host" id="cZoomSeg">
+            <button type="button" class="mono" data-v="1" aria-pressed="true">1x</button>
+            <button type="button" class="mono" data-v="2" aria-pressed="false">2x</button>
+            <button type="button" class="mono" data-v="4" aria-pressed="false">4x</button>
+            <button type="button" class="mono" data-v="8" aria-pressed="false">8x</button>
+          </div>
+        </div>
+        <div class="grp" id="cDensGrp"><span class="lbl">Phone screen</span>
+          <div class="seg fh-host" id="cDensSeg">
+            <button type="button" class="mono" data-v="1" aria-pressed="false">1x</button>
+            <button type="button" class="mono" data-v="2" aria-pressed="false">2x</button>
+            <button type="button" class="mono" data-v="3" aria-pressed="true">3x</button>
+          </div>
+        </div>
+        <div class="grp"><span class="lbl">Background</span>
+          <div class="seg fh-host" id="cBgSeg">
+            <button type="button" data-v="checker" aria-pressed="true">Checker</button>
+            <button type="button" data-v="white" aria-pressed="false">White</button>
+            <button type="button" data-v="black" aria-pressed="false">Black</button>
+          </div>
+          <input type="color" id="cBgColor" value="#ffd9c7" aria-label="Custom background color" title="Custom background color">
+        </div>
+        <button class="btn ghost" id="cRestart" type="button" title="Start every animation from frame 1 at the same time">Restart all</button>
+      </div>
+      <p class="hint cnote" id="cNote">1x shows the exact size on this screen. Zoom enlarges the pixels a phone would draw at the chosen screen density, so you can judge sharpness.</p>
+      <div class="cgrid" id="cGrid"></div>
+      <div class="dz cempty" id="cEmpty">
+        <div class="dz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7.5" height="14" rx="1"/><rect x="13.5" y="5" width="7.5" height="14" rx="1"/></svg></div>
+        <div class="dz-copy"><strong>Add exports to compare</strong><p>Drop several WebP or GIF files here, or use Compare on any version in the Workspace. Every slot is shown at the same size.</p></div>
+        <div class="inline" style="justify-content:center"><button class="btn primary" id="cmpPick" type="button">Choose files</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="veil"><span>Drop to use as source</span></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

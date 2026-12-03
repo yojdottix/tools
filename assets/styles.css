@@ -28,11 +28,21 @@
   --border: color-mix(in oklab, var(--foreground) 12%, transparent);
   --input: light-dark(#E5E5E5, #404040);
 
-  --destructive: light-dark(#EF4444, #F87171);
+  --destructive: light-dark(#dc2626, #F87171);
   --warning: light-dark(#B45309, #FBBF24);
   --success: light-dark(#047857, #34D399);
 
-  --focus-ring: #6B97FF;
+  --focus-ring: var(--brand);
+
+  /* Brand palette (tiket.com). See BRAND.md. */
+  --brand: #007bff;            /* buttons, active borders, highlights */
+  --brand-bg: #f8f9fd;         /* main content area */
+  --brand-white: #ffffff;      /* cards, sidebar */
+  --brand-text: #303135;       /* headings, body text */
+  --brand-text-2: #71747d;     /* labels, placeholders */
+  --brand-border: #e8eaee;     /* dividers, card borders */
+  --brand-yellow: #FFCD00;     /* tiket.com logo */
+  --brand-error: #dc2626;      /* delete button */
 
   --overlay: 0 0 0;
   --hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
@@ -317,10 +327,10 @@ label.lbl {
   border: 0; border-radius: 8px;
   font: inherit; font-size: var(--fs-body); font-weight: 550;
   cursor: pointer;
-  background: var(--foreground); color: var(--background);
+  background: var(--brand); color: #fff;
   transition: transform var(--spring-fast), opacity var(--spring-fast);
 }
-.btn:hover { opacity: 0.88; }
+.btn:hover { background: color-mix(in oklab, var(--brand), #000 12%); }
 .btn:active { transform: scale(0.982); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 .btn.ghost {

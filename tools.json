@@ -6,7 +6,24 @@
       "path": "bulk-rename/",
       "glyph": "→",
       "description": "Rename a numbered sequence of files and download them as a zip. Natural sort, live preview, junk stripping.",
-      "tags": ["files", "zip", "offline"],
+      "tags": [
+        "files",
+        "zip",
+        "offline"
+      ],
+      "status": "live"
+    },
+    {
+      "name": "Tix GIF & Webp Optimizer",
+      "path": "gif-webp-optimizer/",
+      "glyph": "◐",
+      "description": "Turn WebM, Lottie, GIF and WebP into small animated WebP or GIF. Compare sizes and save the best one.",
+      "tags": [
+        "images",
+        "webp",
+        "gif",
+        "offline"
+      ],
       "status": "live"
     }
   ]
