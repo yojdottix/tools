@@ -25,6 +25,19 @@
         "offline"
       ],
       "status": "live"
+    },
+    {
+      "name": "Caesium Web",
+      "path": "caesium-web/",
+      "glyph": "▤",
+      "description": "Compress and resize many JPG, PNG and WebP images at once. Set a target size, download everything as a zip.",
+      "tags": [
+        "images",
+        "compress",
+        "zip",
+        "offline"
+      ],
+      "status": "live"
     }
   ]
 }

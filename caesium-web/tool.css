@@ -1,0 +1,31 @@
+/* Caesium Web: only what the shared stylesheet doesn't already cover.
+   Colors and motion come from assets/styles.css tokens. */
+
+.note { margin-top: 5px; color: var(--muted-foreground); font-size: var(--fs-caption); }
+.lbl .val { float: right; font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--foreground); }
+
+select.input { appearance: none; padding-right: 30px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 9px center; background-size: 14px; }
+
+input[type="range"] { width: 100%; height: 34px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+
+.dropzone { margin-bottom: 14px; }
+.dropzone:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: 2px; }
+
+.results .list { position: relative; margin: 0 -8px; }
+.row-item { position: relative; z-index: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 12px; align-items: center; padding: 8px; border-radius: 8px; }
+.row-item + .row-item { margin-top: 1px; }
+.row-item img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: var(--muted); }
+.row-item .nm { font-weight: 550; font-size: var(--fs-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-item .meta { color: var(--muted-foreground); font-size: var(--fs-caption);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+.row-item .save { color: var(--success); font-weight: 620; }
+.row-item .worse { color: var(--warning); font-weight: 620; }
+.row-item .btn { height: 28px; padding: 0 11px; font-size: var(--fs-caption); }
+
+@media (max-width: 600px) {
+  .row-item { grid-template-columns: 44px minmax(0, 1fr); }
+  .row-item .act { grid-column: 1 / -1; }
+}

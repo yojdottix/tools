@@ -24,7 +24,8 @@ bulk-rename/
   app.js
 ```
 
-Brand colors and the button rules are in [BRAND.md](BRAND.md).
+Brand colors and the button rules are in [BRAND.md](BRAND.md). The rules every
+tool must follow are in [CLAUDE.md](CLAUDE.md).
 
 Everything visual lives in `assets/styles.css`. Change a token there and every
 tool follows.
@@ -103,6 +104,8 @@ Rows opt in with a `data-fluid-item` attribute.
 | Tool | What it does |
 |---|---|
 | [Bulk Rename](bulk-rename/) | Rename a numbered file sequence and re-zip it. Natural sort, live preview, junk stripping, size-outlier detection. |
+| [Tix GIF & Webp Optimizer](gif-webp-optimizer/) | Turn WebM, Lottie, GIF and WebP into small animated WebP or GIF. Compare sizes and save the best one. |
+| [Caesium Web](caesium-web/) | Compress and resize many JPG, PNG and WebP images at once, with a target size and a zip download. |
 
 ## Credits
 
@@ -112,3 +115,4 @@ and the fluid hover pattern. This is a vanilla reimplementation of that design
 language, not an install of the React component library.
 
 [JSZip](https://stuk.github.io/jszip/) (MIT), vendored in `vendor/`.
+[oxipng](https://github.com/shssoichiro/oxipng) (MIT) as WASM via [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0), vendored in `vendor/oxipng/`. Used by Caesium Web for lossless PNG optimisation.
