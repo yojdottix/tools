@@ -59,12 +59,12 @@
           <option value="image/webp">WebP</option>
           <option value="image/png">PNG</option>
         </select>
-        <p class="note">PNG is lossless, so Quality doesn't apply to it. Pick WebP for much smaller files.</p>
+        <p class="note">PNG is optimised losslessly (oxipng), so pixels never change. Quality applies to JPEG and WebP.</p>
       </div>
       <div class="field span-4">
         <label class="lbl" for="q">Quality <span class="val" id="qv">80%</span></label>
         <input type="range" id="q" min="10" max="100" value="80">
-        <p class="note">70–85 is usually indistinguishable.</p>
+        <p class="note">70–85 is usually indistinguishable. Not used for PNG.</p>
       </div>
       <div class="field span-4">
         <label class="lbl" for="mx">Longest side, max (px)</label>

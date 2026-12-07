@@ -1,5 +1,6 @@
 import { createFluidHover } from '../assets/fluid-hover.js';
 import { initTheme } from '../assets/theme.js';
+import initOxipng, { optimise } from '../vendor/oxipng/squoosh_oxipng.js';
 
 initTheme();
 
@@ -9,6 +10,16 @@ const EXT = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
 const kb = b => b > 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const enc = (cv, t, q) => new Promise(r => cv.toBlob(r, t, q));
+
+/* PNG goes through oxipng (what Caesium uses): lossless, so pixels never change.
+   If the PNG is not being resized, its original bytes are optimised directly,
+   which beats re-encoding through a canvas. */
+let oxReady = null;
+async function optimisePng(bytes) {
+  oxReady ||= initOxipng();
+  await oxReady;
+  return new Blob([optimise(new Uint8Array(bytes), 3, false, true)], { type: "image/png" });
+}
 
 /* ── settings, remembered per browser ─────────────────────────────────────── */
 const KEYS = ['fmt', 'q', 'mx', 'sk', 'ts'];
@@ -46,7 +57,17 @@ async function compress(it) {
   x.drawImage(bmp, 0, 0, w, h);
   bmp.close && bmp.close();
 
-  let blob = await enc(c, type, q);
+  // One encode path for everything, so PNG and lossy formats share the target-size loop.
+  const encode = async (cv, t, qq, fromOriginal) => {
+    if (t !== "image/png") return enc(cv, t, qq);
+    try {
+      const src = fromOriginal && it.file.type === "image/png"
+        ? await it.file.arrayBuffer()
+        : await (await enc(cv, "image/png")).arrayBuffer();
+      return await optimisePng(src);
+    } catch { return enc(cv, "image/png"); }
+  };
+  let blob = await encode(c, type, q, w === it.w0 && h === it.h0);
   const tgt = (parseFloat($('ts').value) || 0) * 1024;
   let hit = null;
 

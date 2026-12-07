@@ -115,3 +115,4 @@ and the fluid hover pattern. This is a vanilla reimplementation of that design
 language, not an install of the React component library.
 
 [JSZip](https://stuk.github.io/jszip/) (MIT), vendored in `vendor/`.
+[oxipng](https://github.com/shssoichiro/oxipng) (MIT) as WASM via [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0), vendored in `vendor/oxipng/`. Used by Caesium Web for lossless PNG optimisation.
