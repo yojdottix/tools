@@ -21,8 +21,8 @@ const saveSettings = () => {
 };
 const syncQ = () => { $('qv').textContent = $('q').value + '%'; };
 syncQ();
-$('q').addEventListener('input', () => { syncQ(); saveSettings(); });
-['fmt', 'mx', 'sk', 'ts'].forEach(k => $(k).addEventListener('change', saveSettings));
+$('q').addEventListener('input', () => { syncQ(); saveSettings(); reapply(); });
+['fmt', 'mx', 'sk', 'ts'].forEach(k => $(k).addEventListener('change', () => { saveSettings(); reapply(); }));
 
 /* ── compression ──────────────────────────────────────────────────────────── */
 async function compress(it) {
@@ -90,13 +90,25 @@ async function addFiles(files) {
   await runAll();
 }
 
+let running = false, again = false;
 async function runAll() {
-  for (let i = 0; i < items.length; i++) {
-    $('sum').textContent = `Processing ${i + 1} of ${items.length}…`;
-    try { await compress(items[i]); } catch { items[i].err = true; }
-  }
+  // A change that lands mid-run queues one more pass instead of interleaving.
+  if (running) { again = true; return; }
+  running = true;
+  ["redo", "all", "clr"].forEach(i => { $(i).disabled = true; });
+  $("redo").textContent = "Recompressing…";
+  do {
+    again = false;
+    for (let i = 0; i < items.length; i++) {
+      $("sum").textContent = `Processing ${i + 1} of ${items.length}…`;
+      try { await compress(items[i]); } catch { items[i].err = true; }
+    }
+  } while (again);
+  running = false;
+  $("redo").textContent = "Recompress";
   render();
 }
+const reapply = (() => { let t; return () => { clearTimeout(t); t = setTimeout(() => { if (items.length) runAll(); }, 350); }; })();
 
 /* ── list ─────────────────────────────────────────────────────────────────── */
 let hover = null;
