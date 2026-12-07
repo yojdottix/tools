@@ -50,25 +50,27 @@ async function compress(it) {
   const tgt = (parseFloat($('ts').value) || 0) * 1024;
   let hit = null;
 
-  if (tgt && blob.size > tgt) {
-    if (type === 'image/png') {
-      type = 'image/jpeg';
-      const [c2, x2] = mk(w, h, true); x2.drawImage(c, 0, 0); c = c2;
-    }
-    for (let pass = 0; pass < 8; pass++) {
+if (tgt && blob.size > tgt) {
+  // The format never changes behind your back. PNG has no quality knob, so it
+  // shrinks by dimensions only; JPEG and WebP bisect quality first.
+  const lossy = type !== "image/png";
+  for (let pass = 0; pass < 8; pass++) {
+    if (lossy) {
       let lo = 0.05, hi = Math.min(q, 0.95), best = null;
       for (let k = 0; k < 7; k++) {
         const m = (lo + hi) / 2, bl = await enc(c, type, m);
         if (bl.size <= tgt) { best = bl; lo = m; } else hi = m;
       }
       if (best) { blob = best; hit = true; break; }
-      const nw = Math.max(1, Math.round(c.width * 0.8)), nh = Math.max(1, Math.round(c.height * 0.8));
-      const [c3, x3] = mk(nw, nh, type === 'image/jpeg'); x3.drawImage(c, 0, 0, nw, nh);
-      c = c3; w = nw; h = nh;
-      blob = await enc(c, type, 0.05);
     }
-    if (!hit) hit = false;
+    const nw = Math.max(1, Math.round(c.width * (lossy ? 0.8 : 0.85))), nh = Math.max(1, Math.round(c.height * (lossy ? 0.8 : 0.85)));
+    const [c3, x3] = mk(nw, nh, type === "image/jpeg"); x3.drawImage(c, 0, 0, nw, nh);
+    c = c3; w = nw; h = nh;
+    blob = await enc(c, type, lossy ? 0.05 : undefined);
+    if (!lossy && blob.size <= tgt) { hit = true; break; }
   }
+  if (!hit) hit = false;
+}
 
   let usedOrig = false;
   if (!hit && $('sk').value === '1' && blob.size >= it.file.size && type === it.file.type && w === it.w0) {

@@ -59,7 +59,7 @@
           <option value="image/webp">WebP</option>
           <option value="image/png">PNG</option>
         </select>
-        <p class="note">PNG doesn't compress as hard as JPEG or WebP.</p>
+        <p class="note">PNG is lossless, so Quality doesn't apply to it. Pick WebP for much smaller files.</p>
       </div>
       <div class="field span-4">
         <label class="lbl" for="q">Quality <span class="val" id="qv">80%</span></label>
@@ -74,7 +74,7 @@
       <div class="field span-4">
         <label class="lbl" for="ts">Target size, max (KB)</label>
         <input class="input mono" type="number" id="ts" min="0" step="50" placeholder="Empty = use quality">
-        <p class="note">Lowers quality, then size, until it fits. PNG becomes JPEG.</p>
+        <p class="note">Lowers quality, then size, until it fits. PNG only shrinks in size, the format stays.</p>
       </div>
       <div class="field span-4">
         <label class="lbl" for="sk">If the result is bigger</label>
